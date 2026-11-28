@@ -1,0 +1,12 @@
+# Builds the SummonAssist release zip (BigWigsMods/packager).
+# The repo's root is the addon's own folder.
+package-as: SummonAssist
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - CHANGELOG.md
+  - README.md
+  - icon.png

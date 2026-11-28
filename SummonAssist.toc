@@ -1,0 +1,12 @@
+## Interface: 11509, 20506
+## Title: |cff9370DBSummonAssist|r
+## Notes: Warlock summoning coordination: a summon queue from "123" in chat, a roster of warlocks, clickers and mains, group invites and sorting. /sa to open
+## Author: Zac
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\SummonAssist\Media\icon
+## SavedVariables: SummonAssistDB
+
+Core.lua
+SHA256.lua
+UIFramework.lua
+UI.lua
