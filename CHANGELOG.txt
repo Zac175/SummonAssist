@@ -1,3 +1,6 @@
+v1.0.1
+- The new look and TBC Anniversary support from 1.0.0 are on CurseForge now too.
+
 v1.0.0
 - First public release.
 - The window wears the same charcoal look as Readycheck and ZacUI.
