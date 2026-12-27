@@ -104,7 +104,7 @@ local function InitSummonAssistUI()
         closeBtn:SetScript("OnClick",function() pop:Hide() end)
 
         tinsert(UISpecialFrames,"SSMacroPopup")
-        pop:Show()
+        if SS.FadeIn then SS.FadeIn(pop) else pop:Show() end
     end
 
     -- ── Page header ──────────────────────────────────────────────────────────
@@ -903,7 +903,7 @@ local function InitSummonAssistUI()
         function SS.UI:Toggle()
             if f:IsShown() then f:Hide()
             else
-                f:Show()
+                if SS.FadeIn then SS.FadeIn(f) else f:Show() end
                 C_Timer.After(0.02,function()
                     tabBar:Layout()
                     local tab=tabBar.active or (isWarlock and "queue" or "roster")

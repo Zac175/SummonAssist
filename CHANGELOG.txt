@@ -1,3 +1,6 @@
+v1.0.2
+- The window and its menus open and close with a smoother fade.
+
 v1.0.1
 - The new look and TBC Anniversary support from 1.0.0 are on CurseForge now too.
 

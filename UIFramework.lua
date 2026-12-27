@@ -14,6 +14,41 @@ local function InitializeUIFramework()
         return
     end
 
+    -- A window that has just been asked for comes up over a moment instead of
+    -- all at once: shown at alpha 0, then to the alpha it had, a step on every
+    -- drawn frame. One OnUpdate does every fade and runs only while one is
+    -- under way.
+    local fadeDriver
+    local fading = {}
+    local function FadeIn(frame, dur)
+        if not frame then return end
+        local r = fading[frame]
+        local to = r and r.to or frame:GetAlpha() or 1
+        if to <= 0 then to = 1 end
+        frame:SetAlpha(0)
+        frame:Show()
+        fading[frame] = { t0 = GetTime(), dur = dur or 0.3, to = to }
+        if not fadeDriver then
+            fadeDriver = CreateFrame("Frame")
+            fadeDriver:SetScript("OnUpdate", function(self)
+                local now, any = GetTime(), false
+                for f, rec in pairs(fading) do
+                    local t = (now - rec.t0) / rec.dur
+                    if t >= 1 or not f:IsShown() then
+                        f:SetAlpha(rec.to)
+                        fading[f] = nil
+                    else
+                        f:SetAlpha(rec.to * (1 - (1 - t) * (1 - t)))
+                        any = true
+                    end
+                end
+                if not any then self:Hide() end
+            end)
+        end
+        fadeDriver:Show()
+    end
+    WR.FadeIn = FadeIn
+
     WR.UI = {}
     
     -- Initialize tracking tables (FontSystem also creates these, but ensure they exist)
@@ -1241,7 +1276,7 @@ local function InitializeUIFramework()
                 menu:Hide()
                 container.isOpen = false
             else
-                menu:Show()
+                FadeIn(menu, 0.18)
                 container.isOpen = true
             end
         end)
@@ -1637,7 +1672,7 @@ local function InitializeUIFramework()
         dialog:SetHeight(newHeight)
         
         -- Show and raise
-        dialog:Show()
+        if dialog:IsShown() then dialog:Show() else FadeIn(dialog) end
         dialog:Raise()
         
         return dialog

@@ -76,7 +76,7 @@ end
 
 local SS = {}
 _G.SummonAssist  = SS
-SS.version = "1.0.1"
+SS.version = "1.0.2"
 
 -- ─── Class colours ───────────────────────────────────────────────────────────
 SS.CLASS_COLORS = {
