@@ -76,7 +76,7 @@ end
 
 local SS = {}
 _G.SummonAssist  = SS
-SS.version = "1.0.2"
+SS.version = "1.0.3"
 
 -- ─── Class colours ───────────────────────────────────────────────────────────
 SS.CLASS_COLORS = {
@@ -424,9 +424,15 @@ function SS:OnLoad()
     self.db.autoAccept     = nil
 
     self:UpdateRoster()
-    local lsmNote = self.LSM and "|cff44bb44LSM active|r"
-                             or "|cffaaaaaarequires LibSharedMedia-3.0|r"
-    print("|cff9370DBSummonAssist|r v" .. self.version .. " - /sa   " .. lsmNote)
+    -- The login line, once per version: on the first login after an
+    -- install or an update, on any character of the account, then it stays
+    -- out of the chat (SummonAssistDB.loginLinesVersion).
+    if self.db.loginLinesVersion ~= self.version then
+        self.db.loginLinesVersion = self.version
+        local lsmNote = self.LSM and "|cff44bb44LSM active|r"
+                                 or "|cffaaaaaarequires LibSharedMedia-3.0|r"
+        print("|cff9370DBSummonAssist|r v" .. self.version .. " - /sa   " .. lsmNote)
+    end
 end
 
 -- ─── Roster ──────────────────────────────────────────────────────────────────

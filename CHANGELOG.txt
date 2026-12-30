@@ -1,3 +1,6 @@
+v1.0.3
+- The "loaded" line in chat shows once after an install or an update, not at every login.
+
 v1.0.2
 - The window and its menus open and close with a smoother fade.
 
